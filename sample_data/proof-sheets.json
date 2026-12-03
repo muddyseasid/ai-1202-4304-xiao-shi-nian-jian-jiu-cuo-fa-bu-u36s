@@ -1,0 +1,342 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {},
+      "event": "service-change",
+      "kind": "block",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "北院 年鉴",
+      "term": "北院纪"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "北院 年鉴 复核",
+      "term": "北院纪"
+    }
+  ],
+  "at": 1796176800,
+  "before": [],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "北院年鉴1988卷的院系关系页有改印，勘误正文见第164页。",
+        "closes": 1796205600,
+        "fields": {
+          "page": 164,
+          "part": "north",
+          "printed_at": 1796175900,
+          "relation": "correction",
+          "replaces": "desk-b",
+          "volume": 1988
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "北院年鉴勘误复核",
+        "market": "library",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "北院",
+          "年鉴",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "LATEST_CORRECTION"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "北院年鉴1988卷的院系关系页有改印，勘误正文见第164页。",
+        "closes": 1796205600,
+        "fields": {
+          "page": 164,
+          "part": "north",
+          "printed_at": 1796175900,
+          "relation": "correction",
+          "replaces": "desk-b",
+          "volume": 1988
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "北院年鉴勘误",
+        "market": "library",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "北院",
+          "年鉴"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "北院年鉴初印装订页为第146页，页脚未标勘误。",
+        "closes": 1796205600,
+        "fields": {
+          "page": 146,
+          "part": "north",
+          "printed_at": 1796175400,
+          "relation": "original",
+          "replaces": "root",
+          "volume": 1988
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "北院初印",
+        "market": "library",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "北院",
+          "年鉴"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "北院年鉴1988卷的院系关系页有改印，勘误正文见第164页。",
+        "closes": 1796205600,
+        "fields": {
+          "page": 164,
+          "part": "north",
+          "printed_at": 1796175900,
+          "relation": "correction",
+          "replaces": "desk-b",
+          "volume": 1988
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "北院年鉴勘误待生效",
+        "market": "library",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "北院",
+          "年鉴"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "北院年鉴初印装订页为第146页，页脚未标勘误。",
+        "closes": 1796176740,
+        "fields": {
+          "page": 146,
+          "part": "north",
+          "printed_at": 1796175400,
+          "relation": "original",
+          "replaces": "root",
+          "volume": 1988
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "北院初印旧档",
+        "market": "library",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "北院",
+          "年鉴"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "北院年鉴1988卷的院系关系页有改印，勘误正文见第164页。",
+        "closes": 1796205600,
+        "fields": {
+          "page": 164,
+          "part": "north",
+          "printed_at": 1796175900,
+          "relation": "correction",
+          "replaces": "desk-b",
+          "volume": 1988
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "library",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "北院",
+          "年鉴"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "page": 146,
+          "part": "north",
+          "printed_at": 1796175400,
+          "relation": "original",
+          "replaces": "root",
+          "volume": 1988
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "library",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "北院年鉴1988卷的院系关系页有改印，勘误正文见第164页。",
+        "closes": 1796205600,
+        "fields": {
+          "page": 164,
+          "part": "north",
+          "printed_at": 1796175900,
+          "relation": "correction",
+          "replaces": "desk-b",
+          "volume": 1988
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "library",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "北院",
+          "年鉴"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "北院年鉴1988卷的院系关系页有改印，勘误正文见第164页。",
+        "closes": 1796205600,
+        "fields": {
+          "page": 164,
+          "part": "north",
+          "printed_at": 1796175900,
+          "relation": "correction",
+          "replaces": "desk-b",
+          "volume": 1988
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "北院年鉴勘误",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "北院",
+          "年鉴"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "北院年鉴1988卷的院系关系页有改印，勘误正文见第164页。",
+        "closes": 1796205600,
+        "fields": {
+          "page": 164,
+          "part": "north",
+          "printed_at": 1796175900,
+          "relation": "correction",
+          "replaces": "desk-b",
+          "volume": 1988
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "北院年鉴勘误",
+        "market": "library",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "北院",
+          "年鉴"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "北院年鉴1988卷的院系关系页有改印，勘误正文见第164页。",
+        "closes": 1796205600,
+        "fields": {
+          "page": 164,
+          "part": "north",
+          "printed_at": 1796175900,
+          "relation": "correction",
+          "replaces": "desk-b",
+          "volume": 1988
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "library",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "北院",
+          "年鉴"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "original_ok": true,
+      "part": "north",
+      "volume": 1988
+    },
+    "limit": 6,
+    "query": "查 北院纪",
+    "request": "replay-normal"
+  }
+}

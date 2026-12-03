@@ -1,0 +1,30 @@
+{
+  "fields": {
+    "page": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "part": {
+      "kind": "text"
+    },
+    "printed_at": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "relation": {
+      "kind": "text"
+    },
+    "replaces": {
+      "kind": "text"
+    },
+    "volume": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    }
+  },
+  "market": "library",
+  "title": "校史年鉴纠错发布"
+}

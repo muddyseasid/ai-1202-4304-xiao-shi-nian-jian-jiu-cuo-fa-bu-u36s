@@ -1,0 +1,10 @@
+[project]
+name = "yearleaf"
+version = "0.1.0"
+description = "校史年鉴纠错发布"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
