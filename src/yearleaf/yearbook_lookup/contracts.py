@@ -22,6 +22,8 @@ class SearchTerms:
     rewrites: tuple[Span, ...]
     carried: bool
     facts: dict
+    previous_edition: int | None = None
+    edition_mismatch: bool = False
 
 
 def normalize_with_offsets(raw):

@@ -138,3 +138,48 @@ def domain_lane(postings, intent, candidates):
     collection = {notice for notice in permitted if (page := postings.documents[notice]['fields'])['volume'] == volume
                   and page['part'] == division}
     return lineage_family(postings.documents,candidates,collection)
+
+
+def removed_listings(serving_rows, superseded):
+    """Rows the rollback took down: superseded revisions the serving edition does not carry."""
+    removed = {}
+    for old in superseded:
+        for ref, row in old.rows.items():
+            current = serving_rows.get(ref)
+            if current is None or current['revision'] != row['revision']:
+                removed[ref] = row
+    return removed
+
+
+def lineage_recovery(intent, serving_rows, pool, eligible, superseded):
+    """Recover usable serving pages of the same lineage as rollback-removed pages.
+
+    The query is matched against the taken-down revisions; serving rows in the
+    requested volume whose own chain shares a key with the matched lineage are
+    recovered. Same-volume rows without that chain evidence are held for review.
+    """
+    removed = removed_listings(serving_rows, superseded)
+    if not removed:
+        return (), ()
+    gone = Postings(tuple(removed.values()))
+    terms = intent.positive
+    permitted = gone.eligible(intent.excluded)
+    matched = {ref for ref, score in gone.lexical(terms, permitted).items() if score > 0}
+    matched.update(ref for ref, score in gone.secondary(terms, permitted).items() if score > 0)
+    if not matched:
+        return (), ()
+    merged = {**serving_rows, **removed}
+    family = lineage_family(merged, matched, set(merged))
+    domain = (intent.facts.get('volume'), intent.facts.get('part'))
+    recovered, review = [], []
+    for row in pool:
+        ref = row['key']
+        page = row['fields']
+        if ref not in eligible or (page['volume'], page['part']) != domain:
+            continue
+        chain = lineage_family(serving_rows, (ref,), set(serving_rows))
+        if set(chain) & set(family):
+            recovered.append((row, family.get(ref, 0.5)))
+        else:
+            review.append(row)
+    return tuple(recovered), tuple(review)

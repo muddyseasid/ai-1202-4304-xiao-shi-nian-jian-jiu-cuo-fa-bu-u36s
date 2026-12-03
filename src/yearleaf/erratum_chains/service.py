@@ -1,7 +1,7 @@
 from dataclasses import dataclass, replace
 from math import isfinite
 
-from .contracts import Decision, YearbookLookup
+from .contracts import Decision, YearbookLookup, refuse
 from .chains_rules import evaluate, yearbook_chain, verify_need, page_disposition
 from ..primitives import Problem
 
@@ -22,7 +22,9 @@ def decide(retrieval, live, frame, intent):
     verify_need(requirements)
     evaluated = evaluate(retrieval.hits, requirements, frame, live.states, intent)
     evaluated = tuple(evaluated)
-    expected = {hit.row['key'] for hit in retrieval.hits}
+    evaluated += tuple(refuse(hit,'LINEAGE_EVIDENCE_INSUFFICIENT',page=hit.row['fields']['page'])
+                       for hit in retrieval.review)
+    expected = {hit.row['key'] for hit in (*retrieval.hits,*retrieval.review)}
     seen = {entry.hit.row['key'] for entry in evaluated}
     if seen != expected or len(evaluated) != len(seen):
         raise RuntimeError('business decisions must account for each candidate exactly once')

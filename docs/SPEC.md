@@ -18,7 +18,7 @@
 }
 ```
 
-`request` 是同一身份下的幂等键。`at` 使用 UTC Unix 秒，省略时取当前时间。`limit` 范围为 1 至 20。已验证身份可通过 `follows` 指向自己的上一条请求，查询词「还有呢」会沿用原问题，并读取当前词典、目录与授权。相同请求键不能用于不同的输入。批量查询发送到 `POST /api/find-correction/batch`，请求体为 `{"queries":[...]}`，最多 24 条，整批使用同一个发布版号。
+`request` 是同一身份下的幂等键。`at` 使用 UTC Unix 秒，省略时取当前时间。`limit` 范围为 1 至 20。已验证身份可通过 `follows` 指向自己的上一条请求，查询词「还有呢」会沿用原问题，并读取当前词典、目录与授权。若被复查的回执由已被回滚撤下的版次签发，响应的 `query.edition_mismatch` 标明版次失配并给出 `query.previous_edition`，原回执保持不动。相同请求键不能用于不同的输入。批量查询发送到 `POST /api/find-correction/batch`，请求体为 `{"queries":[...]}`，最多 24 条，整批使用同一个发布版号。
 
 | 请求字段 | JSON 类型 | 示例 |
 |---|---|---|
@@ -45,5 +45,7 @@
 ## 检索与响应
 
 本服务使用 `按字段加权的 BM25F` 文本检索和 `facet` 辅助路径。每路先确定名次，再加总 `1 / (28 + rank)`。无权限和已停用记录不进入倒排集合。授权变动以当前时间和请求时间中较晚的时间核验，特征观测仍读取请求时点。每个返回结果附业务判定理由、来源和对象修订号。`metrics.considered` 等于 `eligible + withheld`，`rendered` 受结果数量上限约束。
+
+目录回滚到旧版后，若查询只在被撤下的新版中命中勘误页，检索追加 `lineage` 兜底路：沿勘误谱系找回现版中同谱系可用的旧页；同卷但谱系证据不足的条目不返回，记为 `LINEAGE_EVIDENCE_INSUFFICIENT` 并在 `business_checks.archival.lineage_review` 列出待复核。新版中已停用或权限受限的页，回滚后仍按生效限制退出包括兜底路在内的各路召回和排位。
 
 `status=insufficient_evidence` 表示没有可返回的业务结果。常见请求错误包括 `OBJECT_REQUIRED`、`REQUEST_ID_CONFLICT`、`EDITION_ADVANCED`。写请求和读取发布状态要求配置的操作员令牌，匿名查询只能使用读者权限，不能承接其他查询的会话上下文。

@@ -17,7 +17,7 @@ def compile_result(frame, query, retrieved, decided):
             row['sources'] = list(evidence.routes)
             row['matched'] = list(evidence.overlap)
             response.append(row)
-    if exposures != len(retrieved.hits):
+    if exposures != len(retrieved.hits)+len(retrieved.review):
         raise RuntimeError('one or more candidates lack a response record')
     matched = {term for outcome in response for term in outcome['matched']}
     window = set(query.positive)
@@ -42,6 +42,7 @@ def render(frame, terms, retrieval, policy):
     receipt = {'status':'matched' if entries else 'insufficient_evidence', 'operation':'find-correction',
                'rows':entries, 'metrics':metrics, 'filters':dict(sorted(reasons.items())),
                'query':{'effective':terms.changed,'follows_context':terms.carried,
+                        'previous_edition':terms.previous_edition,'edition_mismatch':terms.edition_mismatch,
                         'changes':[asdict(span) for span in terms.rewrites]},
                'business_checks':policy.review,'retrieval_paths':retrieval.route_counts, 'versions':{'terms':terms.edition,'index':retrieval.edition,
                    'policy':policy.edition,'receipt':policy.edition},

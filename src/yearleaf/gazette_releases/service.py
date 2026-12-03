@@ -58,8 +58,20 @@ def restore(connection, expected, target, at):
     rows, erased, licenses = recover_rows(active,previous)
     checked = {'rows':rows,'tombstones':erased,'scoped':licenses,'aliases':previous.aliases}
     return activate(connection,active,checked,'restore:'+str(wanted),at)|{
-        'restored_from':wanted,'suppressed':list(sorted(previous.rows.keys()-rows.keys())),
+        'restored_from':wanted,'superseded_editions':list(range(wanted+1,active.number+1)),
+        'suppressed':list(sorted(previous.rows.keys()-rows.keys())),
         'impact':summarize_change(active.rows,rows)}
+
+
+def superseded(connection, serving):
+    """Editions taken down by the rollback that produced the serving edition."""
+    if not serving.number:
+        return ()
+    row = connection.execute('SELECT source FROM serving_editions WHERE sequence=?',(serving.number,)).fetchone()
+    kind, _, marker = (row['source'] if row else '').partition(':')
+    if kind != 'restore' or not marker.isdigit():
+        return ()
+    return tuple(head(connection,sequence) for sequence in range(int(marker)+1,serving.number))
 
 
 def history(connection, cap):

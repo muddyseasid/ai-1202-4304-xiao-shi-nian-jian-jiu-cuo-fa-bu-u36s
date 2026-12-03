@@ -69,8 +69,10 @@ def reconcile(connection, capacity=150):
 def inspect_archive_locators(checks):
     edges, substitutions = set(), {}
     broken_lineages = 0
+    review_pending = 0
     for pointer in checks:
         broken_lineages += sum(pointer['filters'].get(label, 0) for label in ('CHAIN_HAS_GAP','CHAIN_CYCLE','PRINT_SEQUENCE_INCONSISTENT'))
+        review_pending += pointer['filters'].get('LINEAGE_EVIDENCE_INSUFFICIENT', 0)
         for notice in pointer['rows']:
             lineage = notice['details']['chain']
             if len(lineage) > 1:
@@ -79,7 +81,8 @@ def inspect_archive_locators(checks):
                 substitutions.setdefault(lineage[-1][1], set()).add(lineage[0][1])
     return {'recognized_links': sorted(edges), 'superseding_pages': {str(page): sorted(corrections)
                           for page,corrections in sorted(substitutions.items())},
-            'unresolved_retrieval_chains': broken_lineages, 'correction_changes': correction_followups(checks)}
+            'unresolved_retrieval_chains': broken_lineages, 'lineage_review_pending': review_pending,
+            'correction_changes': correction_followups(checks)}
 
 
 def correction_followups(lookups):

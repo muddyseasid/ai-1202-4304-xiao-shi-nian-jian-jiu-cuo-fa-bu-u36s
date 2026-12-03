@@ -52,6 +52,8 @@ class Desk:
 
     def respond(self, connection, question_set, delegated_reader):
         snapshot = versions.head(connection)
+        taken_down = versions.superseded(connection,snapshot)
+        taken_down_numbers = {old.number for old in taken_down}
         answers = []
         for entry in question_set:
             question = RequestFrame.read(record(entry,'query'),delegated_reader)
@@ -60,9 +62,11 @@ class Desk:
             account = f'{delegated_reader.market}:{delegated_reader.role}:{delegated_reader.name}'
             cached, checksum = results.guard(connection,account,question.request,entry)
             context = results.previous(connection,account,question.follows)
+            if context is not None and context['edition'] in taken_down_numbers:
+                context['superseded'] = True
             tokens = language.prepare(question,snapshot,context)
             live = signals.snapshot(connection,snapshot,question.at)
-            draw = finder.retrieve(tokens,snapshot,question,live)
+            draw = finder.retrieve(tokens,snapshot,question,live,superseded=taken_down)
             examined = review.decide(draw,live,question,tokens)
             decision = results.issue(connection,cached,account,checksum,question,tokens,draw,examined)
             answers.append(decision)

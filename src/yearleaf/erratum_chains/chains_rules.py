@@ -76,7 +76,7 @@ def page_disposition(requirements, confirmed, excluded):
         'bindery_part': requirements.part,
         'original_page_eligible': requirements.original_ok,
     }
-    effects = {reason:0 for reason in ('CHAIN_HAS_GAP', 'SUPERSEDED_PRINT')}
+    effects = {reason:0 for reason in ('CHAIN_HAS_GAP', 'SUPERSEDED_PRINT', 'LINEAGE_EVIDENCE_INSUFFICIENT')}
     measurements = {}
     for decision in confirmed:
         part = len(decision.details.get('chain',()))
@@ -87,6 +87,8 @@ def page_disposition(requirements, confirmed, excluded):
         if restriction in effects:
             effects[restriction] += 1
     review['dispositions'] = effects
+    review['lineage_review'] = sorted(entry.hit.row['key'] for entry in excluded
+                                      if entry.reason == 'LINEAGE_EVIDENCE_INSUFFICIENT')
     review['observed_chain'] = measurements
     review['material_checks_complete'] = all(item.hit.row['revision']>0 for item in confirmed)
     return {'archival':review}

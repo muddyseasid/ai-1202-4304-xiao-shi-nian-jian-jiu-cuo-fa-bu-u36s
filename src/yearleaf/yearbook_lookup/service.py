@@ -26,4 +26,7 @@ def prepare(frame, edition, previous=None):
     lang = key(suggested.get('locale','any'),'locale')
     rewritten, cost = expand(masked,edition.aliases,lang,frame.at)
     yes,no = signed_terms(rewritten)
-    return SearchTerms(edition.number,edition.stamp,query,rewritten,yes,no,cost,carried,suggested)
+    rechecks = frame.follows is not None and previous is not None
+    mismatch = rechecks and bool(previous.get('superseded'))
+    prior = previous['edition'] if rechecks else None
+    return SearchTerms(edition.number,edition.stamp,query,rewritten,yes,no,cost,carried,suggested,prior,mismatch)
